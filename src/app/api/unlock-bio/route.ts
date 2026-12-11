@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       unlockedData: profile.data,
       message: 'Profile unlocked successfully',
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Unlock bio error:', err);
     return NextResponse.json({ error: 'Failed to verify passcode' }, { status: 500 });
   }

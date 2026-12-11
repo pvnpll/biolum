@@ -3,14 +3,14 @@
 import { useState } from 'react';
 import { useBiodataStore } from '@/lib/store/biodata';
 import {
-  Share2, Image, FileText, Loader2, Check, Globe, Copy,
-  ExternalLink, Lock, Key, ShieldCheck, ChevronDown, ChevronUp
+  Share2, Image as ImageIcon, FileText, Loader2, Check, Globe, Copy,
+  ExternalLink, Lock, Key, ChevronDown, ChevronUp
 } from 'lucide-react';
 import domtoimage from 'dom-to-image';
 import Link from 'next/link';
 
 export function ExportPanel() {
-  const { data, updateData, isPremium } = useBiodataStore();
+  const { data, isPremium } = useBiodataStore();
   const [loading, setLoading] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [publishedSlug, setPublishedSlug] = useState<string | null>(null);
@@ -351,7 +351,7 @@ export function ExportPanel() {
             disabled={!!loading}
             className="flex flex-col items-center gap-1.5 p-3 rounded-xl border bg-green-50 border-green-200 text-green-700 hover:bg-green-100 disabled:opacity-50 text-xs font-medium transition-all cursor-pointer"
           >
-            {loading === 'image' ? <Loader2 className="w-5 h-5 animate-spin" /> : done === 'image' ? <Check className="w-5 h-5" /> : <Image className="w-5 h-5" />}
+            {loading === 'image' ? <Loader2 className="w-5 h-5 animate-spin" /> : done === 'image' ? <Check className="w-5 h-5" /> : <ImageIcon className="w-5 h-5" />}
             Save Image
           </button>
 

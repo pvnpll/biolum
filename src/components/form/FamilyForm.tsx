@@ -12,22 +12,22 @@ export function FamilyForm() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Father's Name</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Father&apos;s Name</label>
         <input type="text" value={family.fatherName} onChange={e => update('fatherName', e.target.value)} placeholder="Father's full name"
           className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500" />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Father's Occupation</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Father&apos;s Occupation</label>
         <input type="text" value={family.fatherOccupation} onChange={e => update('fatherOccupation', e.target.value)} placeholder="e.g. Retired Teacher"
           className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500" />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mother's Name</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mother&apos;s Name</label>
         <input type="text" value={family.motherName} onChange={e => update('motherName', e.target.value)} placeholder="Mother's full name"
           className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500" />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mother's Occupation</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-1.5">Mother&apos;s Occupation</label>
         <input type="text" value={family.motherOccupation} onChange={e => update('motherOccupation', e.target.value)} placeholder="e.g. Homemaker"
           className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500" />
       </div>

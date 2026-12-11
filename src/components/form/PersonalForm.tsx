@@ -79,14 +79,13 @@ export function PersonalForm() {
         }
       }
       // Smart offline fallback if API key is not configured locally
-      const name = personal.fullName || 'I';
       const role = education.occupation || 'professional';
       const city = education.workCity || personal.placeOfBirth || 'India';
       const fallbackBio = `I am a warm, ambitious, and grounded individual currently working as ${role} based in ${city}. I value strong family ethics, mutual respect, and continuous personal growth. Looking for an understanding and open-minded partner with whom I can build a happy, harmonious life.`;
       update('aboutMe', fallbackBio);
       setBioGenerated(true);
       setTimeout(() => setBioGenerated(false), 3000);
-    } catch (err) {
+    } catch {
       const fallbackBio = `I am a grounded and career-focused individual who cherishes traditional family values while embracing a contemporary lifestyle. Seeking an understanding life partner to share a journey of love, trust, and shared aspirations.`;
       update('aboutMe', fallbackBio);
     } finally {
@@ -260,7 +259,7 @@ export function PersonalForm() {
           <label className="block text-sm font-semibold text-gray-700 mb-1.5">Diet</label>
           <select
             value={personal.diet}
-            onChange={(e) => update('diet', e.target.value as any)}
+            onChange={(e) => update('diet', e.target.value)}
             className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-colors bg-white"
           >
             {diets.map((d) => <option key={d} value={d}>{d}</option>)}

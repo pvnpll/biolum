@@ -1,13 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
-  Phone, MessageCircle, Share2, Check, Download,
-  Heart, Sparkles, Star, MapPin, Briefcase, GraduationCap,
+  Phone, MessageCircle, Share2, Check,
+  Heart, Sparkles, MapPin, Briefcase,
   Users, User, QrCode, X, Copy, ExternalLink,
   BookOpen, Coffee, Music, Camera, Dumbbell, Plane, ChefHat,
-  ShieldCheck, Contact, Compass, Flame, Smile, Maximize2,
+  ShieldCheck, Contact, Compass, Maximize2,
   Lock, Key, Unlock, AlertCircle, Loader2
 } from 'lucide-react';
 import QRCode from 'react-qr-code';
@@ -567,19 +567,7 @@ export default function InteractiveBiodata({
 
   const profileUrl = typeof window !== 'undefined' ? window.location.href : `https://biolum.pvnpll.in/p/${slug}`;
 
-  // Check cached unlock session
-  useEffect(() => {
-    if (isProtected) {
-      try {
-        const cachedPin = sessionStorage.getItem(`biolum_unlocked_${slug}`);
-        if (cachedPin) {
-          handleUnlock(cachedPin);
-        }
-      } catch {}
-    }
-  }, [slug, isProtected]);
-
-  const handleUnlock = async (pinToTry: string) => {
+  const handleUnlock = useCallback(async (pinToTry: string) => {
     setIsUnlocking(true);
     setUnlockError('');
     try {
@@ -606,7 +594,42 @@ export default function InteractiveBiodata({
     } finally {
       setIsUnlocking(false);
     }
-  };
+  }, [slug]);
+
+  // Check cached unlock session
+  useEffect(() => {
+    if (!isProtected) return;
+    let cachedPin: string | null = null;
+    try {
+      cachedPin = sessionStorage.getItem(`biolum_unlocked_${slug}`);
+    } catch {
+      return;
+    }
+    if (!cachedPin) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/unlock-bio', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug, pin: cachedPin }),
+        });
+        const json = await res.json();
+        if (!cancelled && res.ok && json.unlockedData) {
+          setProfileData(json.unlockedData);
+          setIsUnlocked(true);
+          setShowUnlockModal(false);
+        }
+      } catch {
+        // Ignore network errors for cached auto-unlock; user can unlock manually
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, isProtected]);
 
   const taglineItems = [
     education.occupation ? `💼 ${education.occupation}` : null,
@@ -819,7 +842,7 @@ export default function InteractiveBiodata({
                   className="relative p-4 rounded-2xl text-sm text-gray-700 leading-relaxed italic"
                   style={{ background: `rgba(${hex2rgb(bg)},0.04)`, borderLeft: `3px solid ${accent}` }}
                 >
-                  <span className="text-3xl leading-none opacity-20 font-serif absolute top-2 left-3">"</span>
+                  <span className="text-3xl leading-none opacity-20 font-serif absolute top-2 left-3">&ldquo;</span>
                   <p className="pl-4">
                     {personal.aboutMe || 'Looking for an understanding and open-minded partner with mutual respect and shared family values.'}
                   </p>
@@ -1148,7 +1171,7 @@ export default function InteractiveBiodata({
                     className="mt-4 p-4 rounded-2xl text-sm text-gray-700 leading-relaxed italic relative"
                     style={{ background: `rgba(${hex2rgb(accent)},0.08)`, borderLeft: `3px solid ${accent}` }}
                   >
-                    <span className="text-3xl leading-none opacity-20 font-serif absolute top-2 left-3">"</span>
+                    <span className="text-3xl leading-none opacity-20 font-serif absolute top-2 left-3">&ldquo;</span>
                     <p className="pl-5">{partnerExpectations.preferences}</p>
                   </div>
                 )}

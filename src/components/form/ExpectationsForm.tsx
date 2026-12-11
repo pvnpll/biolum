@@ -11,7 +11,7 @@ export function ExpectationsForm() {
   return (
     <div className="space-y-5">
       <div className="p-3 bg-blue-50 border border-blue-100 rounded-lg text-sm text-blue-700">
-        💡 This section is optional. Add your partner preferences if you'd like to include them in the biodata.
+        💡 This section is optional. Add your partner preferences if you&apos;d like to include them in the biodata.
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

@@ -140,7 +140,7 @@ export default function HomePage() {
                     <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-sm text-gray-600 mb-4 leading-relaxed">"{t.text}"</p>
+                <p className="text-sm text-gray-600 mb-4 leading-relaxed">&ldquo;{t.text}&rdquo;</p>
                 <div className="text-sm font-semibold text-gray-900">{t.name}</div>
                 <div className="text-xs text-gray-400">{t.city}</div>
               </div>
