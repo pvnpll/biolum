@@ -13,9 +13,8 @@ import { ReviewAndExportStep } from '@/components/preview/ReviewAndExportStep';
 import { LivePreview } from '@/components/preview/LivePreview';
 import { TemplatePicker } from '@/components/templates/TemplatePicker';
 import { ExportPanel } from '@/components/preview/ExportPanel';
-import { ChevronLeft, ChevronRight, Eye, FileDown } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
 import type { FormStep } from '@/types/biodata';
 
 const STEP_IDS = STEPS.map(s => s.id);
@@ -35,7 +34,6 @@ function FormContent({ step }: { step: FormStep }) {
 
 export default function CreatePage() {
   const { currentStep, setStep } = useBiodataStore();
-  const [showSidePreviewMobile, setShowSidePreviewMobile] = useState(false);
   const stepConfig = STEPS.find(s => s.id === currentStep) || STEPS[0];
   const currentIndex = STEP_IDS.indexOf(currentStep);
   const isPreviewStep = currentStep === 'preview';
@@ -112,7 +110,7 @@ export default function CreatePage() {
           /* Split layout during editing steps */
           <div className="flex flex-col lg:flex-row gap-6 items-start">
             {/* Form Column */}
-            <div className={`flex-1 min-w-0 w-full ${showSidePreviewMobile ? 'hidden lg:block' : 'block'}`}>
+            <div className="flex-1 min-w-0 w-full block">
               <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
                 {/* Step Header */}
                 <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white">
@@ -175,7 +173,7 @@ export default function CreatePage() {
             </div>
 
             {/* Sidebar Column: Live Preview & Template Bar */}
-            <div className={`w-full lg:w-96 flex-none space-y-5 ${showSidePreviewMobile ? 'block' : 'hidden lg:block'}`}>
+            <div className="w-full lg:w-96 flex-none space-y-5 hidden lg:block">
               {/* Live Preview Card */}
               <div id="live-preview-box" className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
                 <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">

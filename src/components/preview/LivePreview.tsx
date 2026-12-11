@@ -34,6 +34,7 @@ export function LivePreview() {
         {/* Photo Column */}
         {personal.profilePhoto && (
           <div style={{ backgroundColor: `${bg}15` }} className="w-28 p-3 flex-none">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={personal.profilePhoto}
               alt={personal.fullName}

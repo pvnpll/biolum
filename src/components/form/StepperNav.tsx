@@ -9,7 +9,7 @@ import type { FormStep } from '@/types/biodata';
 const STEP_IDS = STEPS.map(s => s.id);
 
 export function StepperNav() {
-  const { currentStep, setStep, data } = useBiodataStore();
+  const { currentStep, setStep } = useBiodataStore();
   const currentIndex = STEP_IDS.indexOf(currentStep);
 
   return (

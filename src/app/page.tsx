@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Download, Sparkles, Palette, Share2, Star, CheckCircle } from 'lucide-react';
+import { ArrowRight, Sparkles, Palette, Star } from 'lucide-react';
 
 const features = [
   { icon: '🎨', title: '10+ Designer Templates', desc: 'Traditional, modern & elegant — switch anytime, data stays' },

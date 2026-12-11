@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Share2, Check, Download, QrCode } from 'lucide-react';
+import { Share2, Check, Download } from 'lucide-react';
 
 interface Props {
   candidateName: string;
@@ -10,7 +10,7 @@ interface Props {
   whatsapp?: string;
 }
 
-export function ShareableActions({ candidateName, slug }: Props) {
+export function ShareableActions({ candidateName }: Props) {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -23,7 +23,7 @@ export function ShareableActions({ candidateName, slug }: Props) {
           url,
         });
         return;
-      } catch (e) {
+      } catch {
         // user cancelled or share failed
       }
     }

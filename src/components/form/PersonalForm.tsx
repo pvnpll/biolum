@@ -126,6 +126,7 @@ export function PersonalForm() {
             onClick={() => fileInputRef.current?.click()}
           >
             {personal.profilePhoto ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img src={personal.profilePhoto} alt="Profile" className="w-full h-full object-cover" />
             ) : (
               <div className="text-center p-2">

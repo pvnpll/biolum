@@ -16,7 +16,7 @@ export function formatDate(dateStr: string): string {
       const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       return `${day} ${months[month]} ${year}`;
     }
-  } catch (e) {
+  } catch {
     // fallback
   }
   return dateStr;
@@ -35,7 +35,7 @@ export function calculateAge(dateStr: string): string {
         return `${approximateAge} Years`;
       }
     }
-  } catch (e) {
+  } catch {
     // fallback
   }
   return '';

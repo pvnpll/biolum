@@ -422,6 +422,7 @@ function PhotoLightbox({ src, alt, onClose }: { src: string; alt: string; onClos
         >
           <X className="w-6 h-6" />
         </button>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt={alt}
@@ -817,6 +818,7 @@ export default function InteractiveBiodata({
                   className="relative flex-none group cursor-zoom-in"
                   onClick={() => setShowPhotoLightbox(true)}
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={personal.profilePhoto as string}
                     alt={(personal.fullName as string) || 'Candidate'}

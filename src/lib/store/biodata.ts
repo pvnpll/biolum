@@ -129,7 +129,7 @@ interface BiodataStore {
 
 export const useBiodataStore = create<BiodataStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       data: {
         ...sampleData,
         id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'b-' + Date.now(),

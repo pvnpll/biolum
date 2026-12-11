@@ -39,7 +39,7 @@ Write only the paragraph, no labels or titles.`;
     const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
 
     return NextResponse.json({ bio: text.trim() });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to generate bio' }, { status: 500 });
   }
 }

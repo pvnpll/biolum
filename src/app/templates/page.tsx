@@ -7,8 +7,6 @@ export const metadata = {
   description: 'Choose from 10+ beautiful matrimonial biodata templates. Traditional, modern, elegant and minimal styles.',
 };
 
-const categories = ['All', 'Traditional', 'Modern', 'Elegant', 'Minimal'];
-
 export default function TemplatesPage() {
   return (
     <div className="min-h-screen bg-gray-50">
